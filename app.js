@@ -2,6 +2,7 @@
 (function () {
   var store = window.SAATHI_STORE;
   var icons = window.SAATHI_ICONS;
+  var i18n = window.SAATHI_I18N;
   var workerViews = window.SAATHI_WORKER_VIEWS;
   var hrViews = window.SAATHI_HR_VIEWS;
   var escapeHtml = workerViews.escapeHtml;
@@ -60,31 +61,60 @@
   function openBuddyModal() {
     var worker = store.getCurrentWorker();
     var buddy = worker.buddy;
+    var lang = store.getLanguage();
     modalRoot.innerHTML =
       '<div class="modal-card">' +
         '<div class="modal-header">' +
-          '<h2 id="modal-title">Contact Your Buddy</h2>' +
+          '<h2 id="modal-title">' + escapeHtml(i18n.t(lang, 'contactModalTitle')) + '</h2>' +
           '<button type="button" class="icon-close-btn" data-action="close-modal" aria-label="Close">' + icons.close(18) + '</button>' +
         '</div>' +
         '<div class="buddy-row">' +
           '<div class="avatar">' + escapeHtml(buddy.initials) + '</div>' +
           '<div>' +
             '<div class="buddy-info__name">' + escapeHtml(buddy.name) + '</div>' +
-            '<div class="buddy-info__role">' + escapeHtml(buddy.role) + '</div>' +
+            '<div class="buddy-info__role">' + escapeHtml(i18n.t(lang, 'buddyRole')) + '</div>' +
             '<div style="font-size:13px;color:var(--teal-700);font-weight:700;margin-top:2px;">' + escapeHtml(buddy.phone) + '</div>' +
           '</div>' +
         '</div>' +
         '<div class="action-stack">' +
           '<button type="button" class="btn btn--primary btn--full" data-action="simulate-buddy-contact" data-method="Call">' +
-            icons.phone(18) + ' Call ' + escapeHtml(buddy.name) +
+            icons.phone(18) + ' ' + escapeHtml(i18n.t(lang, 'callBuddyBtn', { name: buddy.name })) +
           '</button>' +
           '<button type="button" class="btn btn--mint btn--full" data-action="simulate-buddy-contact" data-method="WhatsApp">' +
-            icons.message(18) + ' Send WhatsApp Message' +
+            icons.message(18) + ' ' + escapeHtml(i18n.t(lang, 'whatsappBuddyBtn')) +
           '</button>' +
           '<button type="button" class="btn btn--outline btn--full" data-action="simulate-buddy-contact" data-method="Callback">' +
-            icons.clock(18) + ' Request Callback Today' +
+            icons.clock(18) + ' ' + escapeHtml(i18n.t(lang, 'callbackBuddyBtn')) +
           '</button>' +
         '</div>' +
+      '</div>';
+    modalRoot.classList.remove('hidden');
+  }
+
+  function openLanguageModal() {
+    var lang = store.getLanguage();
+    var list = i18n.LANGUAGES;
+    var gridHtml = '<div class="lang-grid">';
+    for (var i = 0; i < list.length; i++) {
+      var item = list[i];
+      var selected = item.code === lang;
+      gridHtml +=
+        '<button type="button" class="lang-option ' + (selected ? 'is-selected' : '') + '" ' +
+        'data-action="select-language" data-lang="' + escapeHtml(item.code) + '" aria-pressed="' + (selected ? 'true' : 'false') + '">' +
+          '<span class="lang-option__native">' + escapeHtml(item.nativeName) + '</span>' +
+          '<span class="lang-option__english">' + escapeHtml(item.name) + '</span>' +
+        '</button>';
+    }
+    gridHtml += '</div>';
+
+    modalRoot.innerHTML =
+      '<div class="modal-card">' +
+        '<div class="modal-header">' +
+          '<h2 id="modal-title">' + escapeHtml(i18n.t(lang, 'languageModalTitle')) + '</h2>' +
+          '<button type="button" class="icon-close-btn" data-action="close-modal" aria-label="Close">' + icons.close(18) + '</button>' +
+        '</div>' +
+        '<p style="margin:0 0 14px;font-size:14px;color:var(--slate-500);">' + escapeHtml(i18n.t(lang, 'languageModalSub')) + '</p>' +
+        gridHtml +
       '</div>';
     modalRoot.classList.remove('hidden');
   }
@@ -192,11 +222,11 @@
       var form = uiState.checkinForm;
       var errors = {};
       if (!form.response) {
-        errors.response = 'Please choose how your work is going.';
+        errors.response = 'errCheckinChoice';
       }
       var needsCat = form.response === 'I need some help' || form.response === 'I want to report a problem';
       if (needsCat && !form.category) {
-        errors.category = 'Please choose what you need help with.';
+        errors.category = 'errCheckinCategory';
       }
       if (Object.keys(errors).length > 0) {
         form.errors = errors;
@@ -211,7 +241,10 @@
       });
       uiState.checkinForm = { response: '', category: '', description: '', errors: {} };
       uiState.checkinSuccess = result;
-      showToast(result.issue ? ('Check-in submitted & Issue ' + result.issue.id + ' created') : 'Check-in submitted!');
+      var lang = store.getLanguage();
+      showToast(result.issue
+        ? i18n.t(lang, 'toastCheckinIssue', { id: result.issue.id })
+        : i18n.t(lang, 'toastCheckinOk'));
       renderApp();
       scrollToTop();
       return;
@@ -221,10 +254,10 @@
       var rForm = uiState.raiseForm;
       var rErrors = {};
       if (!rForm.category) {
-        rErrors.category = 'Please select an issue category.';
+        rErrors.category = 'errRaiseCategory';
       }
       if (!rForm.description || !rForm.description.trim()) {
-        rErrors.description = 'Please describe your concern in a few words.';
+        rErrors.description = 'errRaiseDesc';
       }
       if (Object.keys(rErrors).length > 0) {
         rForm.errors = rErrors;
@@ -240,7 +273,7 @@
       });
       uiState.raiseForm = { category: '', description: '', preferredContact: 'Phone Call', errors: {} };
       uiState.raiseSuccess = created;
-      showToast('Issue ' + created.id + ' submitted successfully');
+      showToast(i18n.t(store.getLanguage(), 'toastIssueSubmitted', { id: created.id }));
       renderApp();
       scrollToTop();
       return;
@@ -260,8 +293,25 @@
     if (action === 'worker-confirm-resolution') {
       var issueId = target.getAttribute('data-issue-id');
       var solved = target.getAttribute('data-solved') === 'true';
+      var curLang = store.getLanguage();
       store.confirmIssueResolution(issueId, solved, '');
-      showToast(solved ? ('Issue ' + issueId + ' confirmed resolved!') : ('Issue ' + issueId + ' reopened for support team'));
+      showToast(solved
+        ? i18n.t(curLang, 'toastIssueConfirmed', { id: issueId })
+        : i18n.t(curLang, 'toastIssueReopened', { id: issueId }));
+      return;
+    }
+
+    if (action === 'open-language-modal') {
+      openLanguageModal();
+      return;
+    }
+
+    if (action === 'select-language') {
+      var selectedLang = target.getAttribute('data-lang');
+      store.setLanguage(selectedLang);
+      closeModal();
+      var meta = i18n.getLanguageMeta(selectedLang);
+      showToast(i18n.t(selectedLang, 'toastLanguageChanged', { lang: meta.nativeName }));
       return;
     }
 
@@ -278,19 +328,20 @@
     if (action === 'simulate-buddy-contact') {
       var method = target.getAttribute('data-method');
       var buddy = store.getCurrentWorker().buddy;
+      var l = store.getLanguage();
       closeModal();
       if (method === 'Call') {
-        showToast('Simulated call started with ' + buddy.name + ' (' + buddy.phone + ')');
+        showToast(i18n.t(l, 'toastCallBuddy', { name: buddy.name, phone: buddy.phone }));
       } else if (method === 'WhatsApp') {
-        showToast('Simulated WhatsApp chat opened with ' + buddy.name);
+        showToast(i18n.t(l, 'toastWhatsappBuddy', { name: buddy.name }));
       } else {
-        showToast('Callback request sent to ' + buddy.name + '!');
+        showToast(i18n.t(l, 'toastCallbackBuddy', { name: buddy.name }));
       }
       return;
     }
 
     if (action === 'simulate-helpline') {
-      showToast('Connecting to 24x7 SAATHI Toll-Free Helpline (Simulated)');
+      showToast(i18n.t(store.getLanguage(), 'toastHelpline'));
       return;
     }
 

@@ -5,6 +5,7 @@ A mobile-first worker support prototype and HR/Operations console designed to he
 ## Key Features
 
 - **Worker Mobile View (`Ramesh Kumar`)**
+  - **Native Language Support:** Workers can choose **English**, **हिन्दी (Hindi)**, **தமிழ் (Tamil)**, **বাংলা (Bengali)**, **తెలుగు (Telugu)**, or **मराठी (Marathi)** from the header or Profile, translating the full worker flow while keeping HR records standardized.
   - **Home Dashboard:** Assigned SAATHI buddy (`Amit Kumar`), 30-day check-in timeline (Days 3, 7, 15, 30), and quick actions.
   - **Check-in Experience:** Simple prompt with conditional issue categories and automatic ticket creation.
   - **Raise an Issue:** Guided submission with category selection, concern description, preferred contact method, and unique mock ticket IDs (`STH-107+`).

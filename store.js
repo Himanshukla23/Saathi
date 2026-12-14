@@ -127,6 +127,25 @@ window.SAATHI_STORE = (function () {
     };
   }
 
+  function getLanguage() {
+    return state.language || 'en';
+  }
+
+  function setLanguage(langCode) {
+    state.language = langCode || 'en';
+    var worker = getCurrentWorker();
+    var meta = window.SAATHI_I18N ? window.SAATHI_I18N.getLanguageMeta(state.language) : null;
+    if (worker && meta) {
+      worker.preferredLanguage = meta.name + (meta.nativeName !== meta.name ? ' (' + meta.nativeName + ')' : '');
+      for (var i = 0; i < state.issues.length; i++) {
+        if (state.issues[i].workerId === worker.id) {
+          state.issues[i].workerLanguage = worker.preferredLanguage;
+        }
+      }
+    }
+    notify();
+  }
+
   function setRole(role) {
     state.role = role === 'hr' ? 'hr' : 'worker';
     if (state.role === 'worker' && state.workerTab === 'issue-detail') {
@@ -186,6 +205,7 @@ window.SAATHI_STORE = (function () {
       site: worker.site,
       joiningDate: worker.joiningDate,
       buddyName: worker.buddy.name,
+      workerLanguage: worker.preferredLanguage || 'English',
       category: payload.category,
       summary: summary,
       description: cleanDesc || ('Worker reported a concern about ' + payload.category + '.'),
@@ -251,6 +271,7 @@ window.SAATHI_STORE = (function () {
     }
 
     return {
+      day: nextCheckin ? nextCheckin.day : null,
       checkinLabel: checkinLabel,
       issue: createdIssue
     };
@@ -340,6 +361,8 @@ window.SAATHI_STORE = (function () {
     getWorkerIssues: getWorkerIssues,
     getIssueById: getIssueById,
     getKpis: getKpis,
+    getLanguage: getLanguage,
+    setLanguage: setLanguage,
     setRole: setRole,
     setWorkerTab: setWorkerTab,
     setHrTab: setHrTab,

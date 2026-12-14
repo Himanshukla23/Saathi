@@ -347,6 +347,7 @@ window.SAATHI_HR_VIEWS = (function () {
               '<div><div class="info-item__label">Assigned Buddy</div><div class="info-item__val">' + escapeHtml(issue.buddyName) + '</div></div>' +
               '<div><div class="info-item__label">Preferred Contact</div><div class="info-item__val">' + escapeHtml(issue.preferredContact) + '</div></div>' +
               '<div><div class="info-item__label">Assigned Team</div><div class="info-item__val">' + escapeHtml(issue.assignedTeam) + '</div></div>' +
+              '<div><div class="info-item__label">Preferred Language</div><div class="info-item__val">' + escapeHtml(issue.workerLanguage || 'English') + '</div></div>' +
             '</div>' +
           '</section>' +
 

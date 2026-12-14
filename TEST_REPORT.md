@@ -24,6 +24,7 @@
 | **Test 5** | Resolution & Worker Reopen Flow | **PASS** | Verified marking `STH-108` `Resolved` from HR triggers `"Waiting for Ramesh Kumar to confirm..."`, Worker sees `"Is your problem solved?"` (`Yes, resolved` / `No, still facing the issue`), clicking `No, still facing the issue` reopens to `In Progress` with `Reopened` badge & timeline entry, and subsequent `Yes, resolved` closes cleanly (`Closed`). |
 | **Test 6** | Responsive UI (Mobile & Desktop) | **PASS (Audited)** | Audited mobile (`<= 640px`, `<= 480px`) and desktop (`1024px+`, `1280px`) CSS rules: fixed-bottom mobile nav, horizontal scroll isolation inside `.table-scroll`, full-width mobile search box, balanced grids, zero unstyled DOM classes across 10 rendered screens. Live pixel render in host Chrome pending user opening `index.html` with Chrome. |
 | **Test 7** | Quality, Workers Tab, Persistence & Reset | **PASS** | Verified `Workers` tab renders all 6 new joiners and check-in pills, HTML/XSS escaping on user inputs, `localStorage` persistence across simulated reload, `Reset Demo` restoring initial 6 issues, and zero missing CSS classes. |
+| **Test 8** | Native Language Selector (`en`, `hi`, `ta`, `bn`, `te`, `mr`) | **PASS** | Verified Worker language picker opens from header & Profile, translates Worker UI across Hindi, Tamil, Bengali, Telugu, and Marathi, preserves canonical English categories/statuses for HR, shows worker `Preferred Language` in HR Issue Detail, and validates 16 rendered screens with zero missing CSS classes. |
 
 ---
 

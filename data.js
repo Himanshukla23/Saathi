@@ -14,6 +14,7 @@ window.SAATHI_DATA = (function () {
   function createInitialState() {
     return {
       role: 'worker', // 'worker' | 'hr'
+      language: 'en', // 'en' | 'hi' | 'ta' | 'bn' | 'te' | 'mr'
       workerTab: 'home', // 'home' | 'checkin' | 'issues' | 'profile' | 'raise' | 'issue-detail'
       hrTab: 'dashboard', // 'dashboard' | 'issues' | 'workers' | 'issue-detail'
       selectedIssueId: null,
