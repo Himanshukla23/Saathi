@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAATHI – First 30-Day Worker Support</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Persistent Demo Role Switcher -->
+  <header class="demo-bar" aria-label="Prototype mode switcher">
+    <div class="demo-bar__inner">
+      <div class="demo-bar__brand">
+        <span class="demo-bar__pill">PROTOTYPE</span>
+        <span class="demo-bar__title">SAATHI 30-Day Support</span>
+      </div>
+
+      <div class="demo-switcher" role="group" aria-label="Switch user role">
+        <button type="button" class="demo-switcher__btn" data-role="worker" id="switch-worker">
+          <span class="demo-switcher__dot demo-switcher__dot--worker"></span>
+          Worker View <span class="demo-switcher__sub">(Ramesh)</span>
+        </button>
+        <button type="button" class="demo-switcher__btn" data-role="hr" id="switch-hr">
+          <span class="demo-switcher__dot demo-switcher__dot--hr"></span>
+          HR / Ops View
+        </button>
+      </div>
+
+      <div class="demo-bar__actions">
+        <button type="button" class="btn-reset" id="reset-demo-btn" title="Reset demo data to initial state">
+          Reset Demo
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main App Root -->
+  <main id="app-root" class="app-root"></main>
+
+  <!-- Modal / Bottom Sheet Container -->
+  <div id="modal-root" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-root" class="toast-container" aria-live="polite"></div>
+
+  <script src="icons.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="store.js" defer></script>
+  <script src="workerViews.js" defer></script>
+  <script src="hrViews.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
